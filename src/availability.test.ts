@@ -100,6 +100,14 @@ describe("AC2 — reject duration > 120 minutes", () => {
     expect(r.message).toMatch(/120/);
   });
 
+  it("121-minute message states the excess and the latest allowed end time", () => {
+    const r = checkAvailability(ROOM, "12:30", "14:31", FIXED_NOW);
+    expect(r.reasonCode).toBe("duration_exceeded");
+    expect(r.message).toContain("121 minutes");
+    expect(r.message).toContain("1 over the limit");
+    expect(r.message).toContain("end by 14:30 or earlier");
+  });
+
   it("rejects a 180-minute booking", () => {
     const r = checkAvailability(ROOM, "15:00", "18:00", FIXED_NOW);
     expect(r.status).toBe("invalid");
